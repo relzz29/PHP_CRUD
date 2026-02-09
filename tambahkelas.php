@@ -184,19 +184,19 @@
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
                      <h1 class="h3 mb-2 text-gray-800">From data tambah kelas</h1>
-                     <form method="POST" action="tkelas.php">
-  <div class="row mb-3">
-    <label for="inputEmail3" class="col-sm-2 col-form-label">ID kelas</label>
-    <div class="col-sm-10">
-      <input type="text" class="form-control" id="inputEmail3"name ="ID_kelas">
+                                         <form method="POST" action="tkelas.php">
+    <div class="row mb-3">
+        <label for="inputEmail3" class="col-sm-2 col-form-label">ID kelas</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" id="inputEmail3" name="id_kelas">
+        </div>
     </div>
-  </div>
-  <div class="row mb-3">
-    <label for="inputPassword3" class="col-sm-2 col-form-label">Nama kelas</label>
-    <div class="col-sm-10">
-      <input type="password" class="form-control" id="inputPassword3" name="nama_kelas">
+    <div class="row mb-3">
+        <label for="inputPassword3" class="col-sm-2 col-form-label">Nama kelas</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" id="inputPassword3" name="nama_kelas">
+        </div>
     </div>
-  </div>
   
   <div class="row mb-3">
     <div class="col-sm-10 offset-sm-2">

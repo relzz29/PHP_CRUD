@@ -3,13 +3,28 @@
 
 include 'koneksi.php';
 
-//menangkap sebuah data yang dikirim dari form
-$id_kelas = $_POST['id_kelas'];
-$nama_kelas = $_POST['nama_kelas'];
+// tangkap data dari form
+$id_kelas = isset($_POST['id_kelas']) ? trim($_POST['id_kelas']) : '';
+$nama_kelas = isset($_POST['nama_kelas']) ? trim($_POST['nama_kelas']) : '';
 
-//menginput data ke database
-mysqli_query($koneksi, "insert into kelas value('$id_kelas', '$nama_kelas')");
+if ($id_kelas === '' || $nama_kelas === '') {
+	header('Location: tambahkelas.php?status=error');
+	exit;
+}
 
-//mengalihkan halaman ke kelas.php
-header("location:kelas.php");
+// prepared statement insert
+$stmt = mysqli_prepare($koneksi, "INSERT INTO kelas (id_kelas, nama_kelas) VALUES (?, ?)");
+if ($stmt) {
+	mysqli_stmt_bind_param($stmt, 'ss', $id_kelas, $nama_kelas);
+	mysqli_stmt_execute($stmt);
+	$errno = mysqli_errno($koneksi);
+	mysqli_stmt_close($stmt);
+	if ($errno === 0) {
+		header('Location: kelas.php?status=created');
+		exit;
+	}
+}
+
+header('Location: tambahkelas.php?status=failed');
+exit;
 ?>

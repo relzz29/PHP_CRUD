@@ -186,12 +186,42 @@
 
                     <!-- Page Heading -->
                     <h1 class="h3 mb-2 text-gray-800">Tabel jurusan</h1>
+                    <?php
+                    // Tampilkan notifikasi hasil operasi (create/update/delete)
+                    if (isset($_GET['status'])) {
+                        $status = htmlspecialchars($_GET['status']);
+                        $reason = isset($_GET['reason']) ? htmlspecialchars($_GET['reason']) : '';
+                        switch ($status) {
+                            case 'created':
+                                echo '<div class="alert alert-success" role="alert">Berhasil menambahkan jurusan.</div>';
+                                break;
+                            case 'updated':
+                                echo '<div class="alert alert-success" role="alert">Data jurusan berhasil diperbarui.</div>';
+                                break;
+                            case 'deleted':
+                                echo '<div class="alert alert-success" role="alert">Jurusan berhasil dihapus.</div>';
+                                break;
+                            case 'failed':
+                                if ($reason === 'constraint') {
+                                    echo '<div class="alert alert-danger" role="alert">Gagal menghapus: jurusan masih dipakai oleh data lain (foreign key constraint).</div>';
+                                } elseif ($reason === 'duplicate') {
+                                    echo '<div class="alert alert-danger" role="alert">Gagal: ID jurusan sudah ada.</div>';
+                                } else {
+                                    echo '<div class="alert alert-danger" role="alert">Operasi gagal.</div>';
+                                }
+                                break;
+                            default:
+                                echo '<div class="alert alert-info" role="alert">Status: ' . $status . '</div>';
+                                break;
+                        }
+                    }
+                    ?>
                     
 
                     <!-- DataTales Example -->
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
-                        <button type="button" class="btn btn-primary">Tambah Data</button>
+                        <a href="tambahjurusan.php" type="button" class="btn btn-primary">Tambah Data</a>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
@@ -212,15 +242,12 @@
                                         while($d = mysqli_fetch_array($data)){
                                             ?>
                                         <tr>
-                                           
-                                            <th><?php echo $d['id_jurusan']; ?></th>
-                                            <th><?php echo $d['nama_jurusan']; ?></th>
-
-                                            <th> 
-                                                <a href="#" class= "btn btn-success">EDIT</a>
-                                                <a href="#" class= "btn btn-danger">HAPUS</a>
-                                            </th>
-                                            
+                                            <td><?php echo $d['id_jurusan']; ?></td>
+                                            <td><?php echo $d['nama_jurusan']; ?></td>
+                                            <td>
+                                                <a href="edit_jurusan.php?id_jurusan=<?php echo urlencode($d['id_jurusan']); ?>" class="btn btn-success">Edit</a>
+                                                <a href="hapus_jurusan.php?id_jurusan=<?php echo urlencode($d['id_jurusan']); ?>" class="btn btn-danger" onclick="return confirm('Yakin ingin menghapus <?php echo addslashes($d['nama_jurusan']); ?>?')">Hapus</a>
+                                            </td>
                                         </tr>
                                         <?php
                                            }

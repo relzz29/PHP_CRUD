@@ -186,6 +186,23 @@
 
                     <!-- Page Heading -->
                     <h1 class="h3 mb-2 text-gray-800">Tabel Kelas</h1>
+                    <?php
+                    if (isset($_GET['status'])) {
+                        $status = htmlspecialchars($_GET['status']);
+                        $reason = isset($_GET['reason']) ? htmlspecialchars($_GET['reason']) : '';
+                        if ($status === 'created') {
+                            echo '<div class="alert alert-success">Berhasil menambah kelas.</div>';
+                        } elseif ($status === 'updated') {
+                            echo '<div class="alert alert-success">Kelas berhasil diperbarui.</div>';
+                        } elseif ($status === 'deleted') {
+                            echo '<div class="alert alert-success">Kelas berhasil dihapus.</div>';
+                        } elseif ($status === 'failed' && $reason === 'constraint') {
+                            echo '<div class="alert alert-danger">Gagal menghapus: kelas masih dipakai oleh data lain.</div>';
+                        } else {
+                            echo '<div class="alert alert-danger">Operasi gagal.</div>';
+                        }
+                    }
+                    ?>
                     
 
                     <!-- DataTales Example -->
@@ -211,12 +228,12 @@
                                         
                                         </thead>
                                         <tr>
-                                            <th><?php echo $d['id_kelas']; ?></th>
-                                            <th><?php echo $d['nama_kelas']; ?></th>
-                                            <th>
-                                                <a href="#" class="btn btn-success">Edit</a>
-                                                <a href="#" class="btn btn-danger">Hapus</a>
-                                            </th>
+                                            <td><?php echo $d['id_kelas']; ?></td>
+                                            <td><?php echo $d['nama_kelas']; ?></td>
+                                            <td>
+                                                <a href="/akademik/edit_kelas.php?id=<?php echo urlencode($d['id_kelas']); ?>" class="btn btn-success">Edit</a>
+                                                <a href="/akademik/hapus_kelas.php?id=<?php echo urlencode($d['id_kelas']); ?>" class="btn btn-danger" onclick="return confirm('Yakin ingin menghapus <?php echo addslashes($d['nama_kelas']); ?>?')">Hapus</a>
+                                            </td>
                                         </tr>
                                         <?php
                                         }
